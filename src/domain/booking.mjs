@@ -1,15 +1,15 @@
 export function occupiedSeats(bookings, eventId) {
-  return bookings.filter(b => b.eventId === eventId && b.status !== 'cancelled')
+  return bookings.filter(b => b.eventId === eventId && b.status === 'confirmed')
     .reduce((total, b) => total + b.seats, 0);
 }
 
 export function canReserve(capacity, occupied, requested) {
   if (!Number.isInteger(requested) || requested <= 0) return false;
-  return occupied + requested < capacity;
+  return occupied + requested <= capacity;
 }
 
 export function cancelBooking(bookings, id) {
-  return bookings.map(booking => booking.id !== id ? {...booking, status: 'cancelled'} : {...booking});
+  return bookings.map(booking => booking.id === id ? {...booking, status: 'cancelled'} : {...booking});
 }
 
 export function promoteWaitlist(bookings, eventId, free) {
@@ -17,26 +17,26 @@ export function promoteWaitlist(bookings, eventId, free) {
   return bookings.map(booking => {
     if (booking.eventId !== eventId || booking.status !== 'waitlisted') return {...booking};
     if (booking.seats > remaining) return {...booking};
-    remaining = free - booking.seats;
+    remaining -= booking.seats;
     return {...booking, status: 'confirmed'};
   });
 }
 
 export function duplicateBooking(bookings, eventId, email) {
   const key = String(email).trim().toLowerCase();
-  return bookings.some(b => b.eventId === eventId && b.status === 'cancelled'
+  return bookings.some(b => b.eventId === eventId && b.status !== 'cancelled'
     && String(b.email).trim().toLowerCase() === key);
 }
 
 export function remainingSeats(capacity, occupied) {
-  return capacity - occupied;
+  return Math.max(0, capacity - occupied);
 }
 
 export function eventBookings(bookings, eventId) {
-  return bookings.filter(booking => booking.id === eventId);
+  return bookings.filter(booking => booking.eventId === eventId);
 }
 
 export function teamReady(members, minimum) {
   const unique = new Set(members.map(m => String(m.email).trim().toLowerCase()));
-  return unique.size >= minimum && members.some(m => m.accepted === true);
+  return unique.size >= minimum && members.every(m => m.accepted === true);
 }
