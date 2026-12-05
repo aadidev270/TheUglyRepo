@@ -1,8 +1,8 @@
 # Bug report and verification log
 
-Applicant name:  
-Personal public repository:  
-Setup/environment:  
+Applicant name:  Aadidev Agarwal
+Personal public repository:  https://github.com/aadidev270/TheUglyRepo
+Setup/environment:  Node 22, `npm ci`, `npm start`, tests with `npm test`
 
 ## Summary
 
