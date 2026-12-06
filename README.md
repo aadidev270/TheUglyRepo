@@ -2,6 +2,40 @@
 
 **VIT-Stellar — Web & Tech Junior Core Recruitment, Round 1**
 
+## Submission summary
+
+- **Applicant:** Aadidev Agarwal *(Starter by VIT-Stellar; fixes by Aadidev Agarwal)*
+- **Task:** The Ugly Repo · Stellar Ops (debugging challenge)
+- **Setup:** Requires Node.js 22+. Run `npm ci` then `npm start` and open `http://127.0.0.1:3000`. Run tests with `npm test` and syntax checks with `npm run check`.
+
+### Implemented fixes
+I fixed **8 of the 9** domain modules (`src/domain/`) to match [SPEC.md](SPEC.md):
+1. **Pricing** (`src/domain/pricing.mjs`) — fixed subtotal, discount, coupon minimum, tax basis points, total due, refund tiers, remainder split, and INR formatting.
+2. **Booking** (`src/domain/booking.mjs`) — fixed confirmed-only occupancy, exact capacity fill, targeted cancel, cumulative waitlist promotion, duplicate check, non-negative remaining seats, `eventId` filtering, and team readiness.
+3. **Validation** (`src/domain/validation.mjs`) — fixed email trimming/normalization, exact VIT domain check, inclusive team size, strict digit-only seat parsing, registration format, member dedupe, longitude bounds, and `0`/`false` required fields.
+4. **Catalog** (`src/domain/catalog.mjs`) — fixed case-insensitive search, ALL-tag filtering, ascending start sort, 1-based pagination, confirmed-only availability, exclusive `closesAt`, case-insensitive event lookup, and unique sorted tags.
+5. **Inventory** (`src/domain/inventory.mjs`) — fixed damaged subtraction, additive reserve/restock, subtractive release, `<=` low-stock check, BOM multiplication, all-items fulfillment check, and quantity-multiplied equipment cost.
+6. **Storage** (`src/domain/storage.mjs`) — fixed array rejection in `parseSnapshot`, v1 `quantity` migration, incoming-wins upsert, targeted delete, `< ttlMs` cache check, falsy-preserving preference patch, timestamp merge order, and tail audit retention.
+7. **Analytics** (`src/domain/analytics.mjs`) — fixed confirmed-only revenue, occupancy %, unique participant count, `eventId` grouping, clamped completion %, numeric median, descending top events, and CSV quote escaping.
+8. **Schedule** (`src/domain/schedule.mjs`) — fixed half-open overlaps, minute durations, timestamp sorting, same-venue conflicts, ceiling countdown, full-window containment, minute shifting, and 1-based day index.
+
+Full reproduction steps, root causes, and before/after results are in [BUG_REPORT.md](BUG_REPORT.md).
+
+### Tests
+- Added 8 module unit test files (`tests/domain.test.mjs`, `booking.test.mjs`, `validation.test.mjs`, `catalog.test.mjs`, `inventory.test.mjs`, `storage.test.mjs`, `analytics.test.mjs`, `schedule.test.mjs`) and end-to-end HTTP tests (`tests/workflows.test.mjs`).
+- `npm test`: **88 / 88 passed** (`0 failed`). `npm run check`: passes.
+
+### Known limitations
+- `src/domain/telemetry.mjs` (Telemetry lab tab) is unfixed and listed under Known remaining issues in [BUG_REPORT.md](BUG_REPORT.md).
+- `public/app.js` hardcodes Event explorer page size to `2` instead of using `preferences.pageSize`.
+- Waitlist promotions in `src/services.mjs` use a standard no-coupon quote (per `docs/API.md`).
+
+### Verification screenshots
+- Full suite (`npm test` — 88/88 passing): ![Full test suite](screenshots/final.png)
+- Module test runs: [pricing](screenshots/pricing.png) · [booking](screenshots/booking.png) · [validation](screenshots/validation.png) · [catalog](screenshots/catalog.png) · [inventory](screenshots/inventory.png) · [storage](screenshots/storage.png) · [analytics](screenshots/analytics.png) · [schedule](screenshots/schedule.png)
+
+---
+
 **Live demo:** [Open Stellar Ops on Vercel](https://the-ugly-repo.vercel.app)
 
 The hosted version is a **read-only preview** of the intentionally buggy starter. Explore the dashboard, event catalogue, equipment, schedule and telemetry; price previews and the diagnostics workbench are available. Creating/cancelling bookings, changing equipment, saving preferences and resetting data are available in your local copy. Clone the repository and follow the setup below for the full debugging task.
